@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PromptLint/PromptLint.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PromptLint.Tests/PromptLint.Tests.csproj" />
+  </Folder>
+</Solution>
