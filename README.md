@@ -5,6 +5,13 @@ Lokalne narzędzie .NET 10 sprawdzające rekurencyjnie pliki `AGENTS.md`,
 Nazwy plików są dopasowywane dokładnie, z uwzględnieniem wielkości liter.
 Skanowanie obejmuje także ukryte katalogi, ale pomija dowiązania symboliczne.
 
+Projekt powstał w ramach serii
+[OpenAI Codex - CLI, IDE i chmura w praktyce](https://www.plukasiewicz.net/Codex/Introduction)
+(wpisy [11](https://www.plukasiewicz.net/Codex/ProjectBuild)
+i [12](https://www.plukasiewicz.net/Codex/ProjectFinale)). Kod w artykułach
+to uproszczona wersja referencyjna; to repozytorium zawiera pełną wersję
+z ćwiczenia, więc nazwy klas, komunikaty i liczba testów różnią się od wpisów.
+
 ## Uruchomienie
 
 ```powershell
@@ -73,7 +80,7 @@ publikują pakietu.
 ## CI i samokontrola
 
 GitHub Actions uruchamia restore, build, testy, samokontrolę instrukcji
-i pakowanie narzędzia przy pull requestach oraz pushach na main/master.
+i pakowanie narzędzia przy pull requestach oraz pushach na main.
 Restore w CI jest osobnym krokiem; lokalnie pakiety nadal przywraca użytkownik.
 
 Po zbudowaniu projektu samokontrolę można uruchomić w PowerShellu:
@@ -86,4 +93,8 @@ Skrypt kopiuje śledzone pliki do katalogu tymczasowego, zachowując ich układ,
 ale pomija celowo błędny folder demo. Nowe pliki uwzględnia po `git add`.
 Oryginalne pliki pozostają na miejscu. Bezpośrednie sprawdzenie całego
 repozytorium poleceniem `dotnet run --no-restore --project src/PromptLint -- .`
-zgłosi także błędy z demo — jest to oczekiwane zachowanie.
+zgłosi także błędy z demo - jest to oczekiwane zachowanie.
+
+## Licencja
+
+[MIT](LICENSE)
