@@ -64,6 +64,27 @@ public sealed class EmptySectionRuleTests
 public sealed class MissingPathRuleTests
 {
     [Theory]
+    [InlineData("AGENTS.md")]
+    [InlineData("CLAUDE.md")]
+    [InlineData(".github/copilot-instructions.md")]
+    [InlineData(".github\\copilot-instructions.md")]
+    public void IgnoresBareNamesOfOptionalInstructionFiles(string target)
+    {
+        using var temp = new TemporaryDirectory();
+        temp.Write("nested/AGENTS.md", $"Obsługiwany plik: `{target}`.");
+        Assert.Empty(new MissingPathRule().Analyze(temp.Context()));
+    }
+    [Theory]
+    [InlineData("[Instrukcje](CLAUDE.md)")]
+    [InlineData("[Instrukcje](.github/copilot-instructions.md)")]
+    [InlineData("`subdirectory/AGENTS.md`")]
+    public void StillChecksExplicitInstructionLinksAndConcretePaths(string content)
+    {
+        using var temp = new TemporaryDirectory();
+        temp.Write("AGENTS.md", content);
+        Assert.Single(new MissingPathRule().Analyze(temp.Context()));
+    }
+    [Theory]
     [InlineData("`src/missing.cs`")]
     [InlineData("`README.md`")]
     [InlineData("`src\\missing.cs`")]

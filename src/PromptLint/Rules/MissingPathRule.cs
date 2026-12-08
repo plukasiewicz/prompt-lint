@@ -8,6 +8,9 @@ public sealed class MissingPathRule : IRule
         foreach (var reference in new MarkdownScanner().References(document).Distinct())
         {
             string target = reference.Target;
+            // Bare instruction-file names describe supported inputs, not required files.
+            // Explicit Markdown links still promise a reachable target.
+            if (!reference.IsLink && IsInstructionFileName(target)) continue;
             if (target.Length == 0 || target.StartsWith('#') || target.StartsWith("//", StringComparison.Ordinal) ||
                 target.IndexOfAny(['*', '?', '[', ']', '{', '}']) >= 0) continue;
             bool drive = target.Length >= 3 && char.IsAsciiLetter(target[0]) && target[1] == ':' && target[2] is '/' or '\\';
@@ -27,4 +30,7 @@ public sealed class MissingPathRule : IRule
                 yield return new(document.Path, reference.Line, DiagnosticSeverity.Error, Id, $"Ścieżka nie istnieje: {reference.Target}.");
         }
     }
+    private static bool IsInstructionFileName(string target) =>
+        new[] { "AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md" }
+            .Contains(target.Replace('\\', '/'), StringComparer.OrdinalIgnoreCase);
 }

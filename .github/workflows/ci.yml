@@ -1,0 +1,30 @@
+name: prompt-lint
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Przywrócenie pakietów w CI
+        run: dotnet restore
+      - name: Kompilacja
+        run: dotnet build --no-restore
+      - name: Testy
+        run: dotnet test --no-restore --no-build
+      - name: Sprawdzenie własnych instrukcji (bez celowo błędnego demo)
+        shell: pwsh
+        run: ./.github/scripts/Test-SelfLint.ps1
+      - name: Sprawdzenie pakowania dotnet tool
+        run: dotnet pack src/PromptLint/PromptLint.csproj --no-restore --no-build --configuration Debug --output artifacts

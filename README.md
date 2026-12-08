@@ -32,6 +32,9 @@ identyfikatory, URL-e i globy. W linkach obsługuje cele ze spacjami otoczone
 `<…>`, kodowanie procentowe, kotwice i odwołania do definicji linków.
 Same kotwice oraz przykłady w blokach kodu nie są sprawdzane.
 Skaner obsługuje te konstrukcje w pojedynczych liniach, a nie pełną składnię CommonMark.
+Same nazwy opcjonalnych plików instrukcji w backtickach (`AGENTS.md`,
+`CLAUDE.md`, `.github/copilot-instructions.md`) są pomijane. Jawne linki
+Markdown do tych plików nadal muszą prowadzić do istniejącego celu.
 
 PL004 rozpoznaje nazwy bez względu na wielkość liter, jako osobne słowa,
 również w przykładach kodu. Nie interpretuje negacji: „nie używaj NUnit”
@@ -66,3 +69,21 @@ dotnet tool install --tool-path .tools --add-source artifacts PromptLint
 Testy używają istniejącego projektu xUnit i tworzą dane wyłącznie w katalogu
 tymczasowym. Instalacja narzędzia jest opcjonalna; polecenia powyżej nie
 publikują pakietu.
+
+## CI i samokontrola
+
+GitHub Actions uruchamia restore, build, testy, samokontrolę instrukcji
+i pakowanie narzędzia przy pull requestach oraz pushach na main/master.
+Restore w CI jest osobnym krokiem; lokalnie pakiety nadal przywraca użytkownik.
+
+Po zbudowaniu projektu samokontrolę można uruchomić w PowerShellu:
+
+```powershell
+./.github/scripts/Test-SelfLint.ps1
+```
+
+Skrypt kopiuje śledzone pliki do katalogu tymczasowego, zachowując ich układ,
+ale pomija celowo błędny folder demo. Nowe pliki uwzględnia po `git add`.
+Oryginalne pliki pozostają na miejscu. Bezpośrednie sprawdzenie całego
+repozytorium poleceniem `dotnet run --no-restore --project src/PromptLint -- .`
+zgłosi także błędy z demo — jest to oczekiwane zachowanie.
