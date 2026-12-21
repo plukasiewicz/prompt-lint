@@ -7,8 +7,8 @@ Skanowanie obejmuje także ukryte katalogi, ale pomija dowiązania symboliczne.
 
 Projekt powstał w ramach serii
 [OpenAI Codex - CLI, IDE i chmura w praktyce](https://www.plukasiewicz.net/Codex/Introduction)
-(wpisy [11](https://www.plukasiewicz.net/Codex/ProjectBuild)
-i [12](https://www.plukasiewicz.net/Codex/ProjectFinale)). Kod w artykułach
+(wpisy [14](https://www.plukasiewicz.net/Codex/ProjectBuild)
+i [15](https://www.plukasiewicz.net/Codex/ProjectFinale)). Kod w artykułach
 to uproszczona wersja referencyjna; to repozytorium zawiera pełną wersję
 z ćwiczenia, więc nazwy klas, komunikaty i liczba testów różnią się od wpisów.
 
